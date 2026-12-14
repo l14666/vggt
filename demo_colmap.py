@@ -110,9 +110,8 @@ def demo_fn(args):
     print(f"Using dtype: {dtype}")
 
     # Run VGGT for camera and depth estimation
-    model = VGGT()
-    _URL = "https://huggingface.co/facebook/VGGT-1B/resolve/main/model.pt"
-    model.load_state_dict(torch.hub.load_state_dict_from_url(_URL))
+    # local copy of facebook/VGGT-1B (config.json + model.safetensors); huggingface.co is unreachable from dev
+    model = VGGT.from_pretrained(os.path.expanduser("~/workspace/checkpoints/VGGT-1B"))
     model.eval()
     model = model.to(device)
     print(f"Model loaded")
